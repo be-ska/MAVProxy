@@ -21,7 +21,7 @@ brew install uv
 From the root of the MAVProxy checkout run:
 
 ```
-uv tool install -e '.[recommended,cesium]' --python 3.13 --with 'matplotlib<3.11'
+uv tool install -e '.[recommended,cesium]' --python 3.13 --with 'matplotlib<3.11' --with-executables-from pymavlink
 uv tool update-shell
 ```
 
@@ -39,6 +39,19 @@ into `~/.local/bin`:
  - mavvidplay.py
  - mp_slipmap.py
  - mp_tile.py
+
+and, because of `--with-executables-from pymavlink`, the pymavlink log
+tools as well, such as:
+
+ - mavlogdump.py
+ - mavgraph.py
+ - mavextract.py
+ - mavflighttime.py
+ - mavparms.py
+ - mavsummarize.py
+ - magfit.py
+
+(run `ls ~/.local/bin` to see the full list)
 
 so they can be run from any directory, for example:
 
@@ -62,6 +75,10 @@ Notes:
  - `--with 'matplotlib<3.11'` keeps matplotlib below 3.11, which
    removed `Axes.plot_date()`; the graph module still uses it. uv
    remembers this, so `uv tool upgrade mavproxy` keeps the cap.
+ - `--with-executables-from pymavlink` links pymavlink's command line
+   scripts (mavlogdump.py and friends) into `~/.local/bin`. pymavlink
+   is already installed as a dependency, but without this flag uv only
+   links MAVProxy's own commands.
 
 If you want a shorter name, add an alias to your shell startup file
 (e.g. `~/.zshrc`):
@@ -76,14 +93,14 @@ Source changes need no reinstall. If the dependencies in `setup.py`
 change, or the environment breaks, reinstall with:
 
 ```
-uv tool install -e '.[recommended,cesium]' --python 3.13 --with 'matplotlib<3.11' --reinstall
+uv tool install -e '.[recommended,cesium]' --python 3.13 --with 'matplotlib<3.11' --with-executables-from pymavlink --reinstall
 ```
 
 For a completely clean reinstall:
 
 ```
 uv tool uninstall mavproxy
-uv tool install -e '.[recommended,cesium]' --python 3.13 --with 'matplotlib<3.11'
+uv tool install -e '.[recommended,cesium]' --python 3.13 --with 'matplotlib<3.11' --with-executables-from pymavlink
 ```
 
 To see what is installed and where:
